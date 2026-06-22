@@ -145,16 +145,16 @@
       position: absolute; inset: 0; pointer-events: none;
       background:
         linear-gradient(90deg,
-          rgba(9,9,9,0.94) 0%,
-          rgba(9,9,9,0.82) 28%,
-          rgba(9,9,9,0.42) 52%,
-          rgba(9,9,9,0.06) 100%
+          rgba(9,9,9,0.90) 0%,
+          rgba(9,9,9,0.72) 28%,
+          rgba(9,9,9,0.22) 52%,
+          rgba(9,9,9,0.01) 100%
         ),
         linear-gradient(180deg,
-          rgba(9,9,9,0.55) 0%,
-          rgba(9,9,9,0.10) 35%,
-          rgba(9,9,9,0.10) 65%,
-          rgba(9,9,9,0.72) 100%
+          rgba(9,9,9,0.32) 0%,
+          rgba(9,9,9,0.04) 35%,
+          rgba(9,9,9,0.04) 65%,
+          rgba(9,9,9,0.68) 100%
         );
     }
     /* IRON signature: thin orange vertical bar at right — echoes the H-letterform slash */
@@ -538,6 +538,18 @@
     @media (max-width: 600px) {
       .hero-title { font-size: clamp(42px, 11vw, 72px); }
       .hero-content { max-width: 100%; }
+      /* Mobile: vertical gradient — light top reveals photo, dark bottom anchors text */
+      [data-theme="iron"] .hero-overlay {
+        background: linear-gradient(180deg,
+          rgba(9,9,9,0.06) 0%,
+          rgba(9,9,9,0.10) 38%,
+          rgba(9,9,9,0.72) 58%,
+          rgba(9,9,9,0.94) 100%
+        );
+      }
+      [data-theme="iron"] .hero-bg {
+        background-position: 68% center;
+      }
       .opp-grid { grid-template-columns: 1fr; }
       .opp-item { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
       .opp-item:last-child { border-bottom: none !important; }
