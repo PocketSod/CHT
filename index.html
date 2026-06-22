@@ -536,25 +536,53 @@
       footer { flex-direction: column; text-align: center; }
     }
     @media (max-width: 600px) {
-      .hero-title { font-size: clamp(42px, 11vw, 72px); }
+      /* — Hero — */
+      .hero { padding: 100px 20px 72px; }
+      .hero-title { font-size: clamp(44px, 11vw, 72px); }
       .hero-content { max-width: 100%; }
-      /* Mobile: vertical gradient — light top reveals photo, dark bottom anchors text */
+      .hero-eyebrow { font-size: 10px; letter-spacing: 0.14em; }
+      .hero-sub { font-size: 15px; margin-bottom: 36px; }
+      /* Top half stays clear so the logo in the photo reads clean;
+         bottom half darkens quickly for text legibility */
       [data-theme="iron"] .hero-overlay {
         background: linear-gradient(180deg,
-          rgba(9,9,9,0.06) 0%,
-          rgba(9,9,9,0.10) 38%,
-          rgba(9,9,9,0.72) 58%,
-          rgba(9,9,9,0.94) 100%
+          rgba(9,9,9,0.05) 0%,
+          rgba(9,9,9,0.08) 44%,
+          rgba(9,9,9,0.74) 60%,
+          rgba(9,9,9,0.96) 100%
         );
       }
+      /* Center the image horizontally so the logo banner sits mid-screen */
       [data-theme="iron"] .hero-bg {
-        background-position: 68% center;
+        background-position: center 8%;
       }
+      /* Hide the decorative right bar — clips into content at 390px */
+      [data-theme="iron"] .hero::before { display: none; }
+
+      /* — Sections — tighter vertical rhythm on small screens */
+      .sec { padding: 52px 20px; }
+      .cta-band { padding: 64px 20px; }
+      footer { padding: 28px 20px; }
+
+      /* — Stats bar — */
+      .stat-item { padding: 24px 12px; }
+      .stat-num { font-size: clamp(36px, 9vw, 52px); }
+
+      /* — Cards — reduce internal padding */
+      .opp-item { padding: 28px 20px; }
+      .why-card { padding: 28px 20px; }
+      .pillar { padding: 40px 20px; }
+      .pillar-num { font-size: 60px; }
+      .benefit-inner { padding: 22px 22px 22px 20px; }
+
+      /* — Grids — */
       .opp-grid { grid-template-columns: 1fr; }
       .opp-item { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
       .opp-item:last-child { border-bottom: none !important; }
       .facility-grid { grid-template-columns: 1fr; }
       .impact-stats { grid-template-columns: 1fr 1fr; }
+
+      /* — Nav — */
       .nav-right { gap: 8px; }
       .nav-cta { padding: 8px 12px; font-size: 10px; }
     }
